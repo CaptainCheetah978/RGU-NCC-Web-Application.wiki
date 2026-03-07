@@ -6,7 +6,7 @@ Welcome to the Web Application for NCC Cadet Management System (with PWA Support
 
 This system was built to modernize our unit, transitioning manual administrative tasks into a secure, high-performance, and offline-capable digital platform. Let's get started.
 
-## 🗺️ What's inside?
+## What's inside?
 
 We have structured the documentation into three core manuals:
 
@@ -16,7 +16,7 @@ We have structured the documentation into three core manuals:
 
 ---
 
-## 📸 System Overview
+##  System Overview
 
 A quick visual tour of the platform's core capabilities.
 
