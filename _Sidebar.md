@@ -4,7 +4,7 @@
 
 ### Technical Manuals
 * [Developer Guide](Developer-Guide.md)
-* [How to How to Setup, Develop and White-Lable](How-to-Setup,-Develop-and-White-Lable-By-Clone,-Fork-and-Local)
+* [How to Setup, Develop and White-Lable](How-to-Setup,-Develop-and-White-Lable-By-Clone,-Fork-and-Local)
 * [How to Host and Deploy](Deployment-and-Hosting)
 
 ### Need Help?
