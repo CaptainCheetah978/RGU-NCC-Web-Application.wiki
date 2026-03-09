@@ -1,119 +1,117 @@
-# Troubleshooting & FAQ
+# NCC RGU Cadet Management System: Exhaustive Developer Guide
 
 **Jai Hind!**
 
-This document serves as the ultimate diagnostic manual for both end-users (Cadets/Officers) experiencing UI issues, and developers debugging backend or deployment anomalies.
+Welcome to the technical documentation for the NCC RGU CMS. This guide is built to help new developers, contributors, and maintainers understand the core architecture, advanced mechanisms, and the deployment lifecycle of the application.
 
 ---
 
-## 1. Authentication & Access Errors
+## 1. System Architecture & Request Lifecycle
 
-### 1.1 "Invalid Reg No or PIN" during Login
-- **For the Cadet**: Ensure you are typing your exact Regimental Name (e.g., `AS20SDA100000`) without extra spaces. If you forgot your PIN, you cannot self-reset it for security reasons. Contact your SUO or ANO.
-- **For the Admin**: 
-    1. Wait for the cadet to report their lock-out.
-    2. Go to the **Cadet Registry**.
-    3. Click the **Edit (Pencil)** icon on the specific cadet.
-    4. Type a new 6-digit PIN into the override field.
-    5. Hit **Save changes** and communicate the temporary PIN to the cadet.
+The application is built on the modern **Next.js 15 App Router** paradigm, leaning heavily into a thick-client/thin-server architecture backed by **Supabase** (PostgreSQL).
 
-![Login Screen](https://raw.githubusercontent.com/CaptainCheetah978/RGU-NCC-Web-Application/main/public/screenshots/login.png)
-
-### 1.2 Infinite Loading Spinner on Login
-- **Diagnosis**: This usually implies a failure to connect to Supabase or a corrupted session cookie.
-- **Solution**: 
-    1. Clear your browser cache and cookies for the specific site. 
-    2. If you are developing locally, verify that your `.env.local` Supabase URL is correct.
-    3. Restart your local Next.js development server.
+- **Client Components (`"use client"`)**: Responsible for all interactive UI, including the Dashboard, Cadet Registry, and profile views.
+- **Data Hydration**: Rather than fetching data on every page load, the app uses a centralized context `src/lib/data-context.tsx`. This component fetches all necessary data on initial load and establishes **Realtime Supabase Channels**. When a row in the database changes (e.g., someone marks attendance), the channel receives the payload and updates the React state strictly for that table, keeping the UI perfectly in sync across all logged-in devices without polling.
+- **Server Actions (`src/app/actions/`)**: All destructive data mutations (Deletes, Complex Inserts, File Uploads) bypass the client entirely. They are submitted to Next.js Server Actions, authenticated on the server, and executed directly against the database.
 
 ---
 
-## 2. Dashboard, Profile, and ID Card Anomalies
+## 2. Setting Up the Local Environment
 
-### 2.1 Profile Photo Fails to Upload
-- **Issue**: Clicking upload either stalls or throws a red toast error.
-- **Solution for Cadet**:
-    1. Ensure the file is smaller than 5MB.
-    2. Ensure the file is a standard `.jpg` or `.png`.
-- **Developer Fix**: 
-    1. Go to your Supabase Project.
-    2. Navigate to **Storage** -> `avatars` bucket. 
-    3. Ensure the bucket is set to **Public**. If it is private, the client cannot read the generated URL.
+### 2.1 Prerequisites
+- Node.js v20.x or higher
+- Git
+- A Supabase Account
 
-![Cadet Profile](https://raw.githubusercontent.com/CaptainCheetah978/RGU-NCC-Web-Application/main/public/screenshots/profile.png)
+### 2.2 Environment Configuration
+Clone the repository and run `npm install`. Then, create a `.env.local` file in the root directory.
 
-### 2.2 ID Card Edges are Clipped / Shadow is Missing
-- **Issue**: When downloading the ID card, the beautiful rounded corners and drop-shadows are cut off sharply.
-- **Solution**: This is a known limitation with the DOM-to-Canvas engine bounding boxes. We fixed this by wrapping the ID card in a white padding layer. Do not manually apply `overflow: hidden` to the ID Card's parent container in `globals.css` or Tailwind classes, as this breaks the snapshot engine.
+```bash
+# Supabase Configuration
+NEXT_PUBLIC_SUPABASE_URL="https://your-project-id.supabase.co"
+NEXT_PUBLIC_SUPABASE_ANON_KEY="your-anon-api-key"
 
-### 2.3 ID Card "Print" Button Outputs Blank Pages on Mobile
-- **Issue**: Pressing 'Print' on iPhone Safari or Chrome Android yields a blank white PDF.
-- **Solution**: Native mobile browsers aggressively strip complex CSS to save printer ink. We specifically engineered a workaround where the Print button actually captures a static PNG hidden overlay. 
-    - **Step 1:** Click **Download** instead to save the generated image to your camera roll.
-    - **Step 2:** Open the image in your gallery app and print that specific image directly.
+# Critical: Never expose this key to the browser (no NEXT_PUBLIC prefix)
+SUPABASE_SERVICE_ROLE_KEY="your-service-role-key" 
 
-![Digital ID Card](https://raw.githubusercontent.com/CaptainCheetah978/RGU-NCC-Web-Application/main/public/screenshots/id-card.png)
+# White-label Branding
+NEXT_PUBLIC_UNIT_NAME="30 Assam Bn NCC"
+NEXT_PUBLIC_INSTITUTION_NAME="Royal Global University"
+```
 
----
-
-## 3. Attendance & Offline Sync Failures
-
-### 3.1 "No Active Classes Found"
-- **Issue**: The Attendance dropdown is completely empty.
-- **Solution**: 
-    1. The SUO or ANO must log in.
-    2. Navigate to the **Attendance** tab.
-    3. Click **+ New Class** and define the training session before anyone can mark personnel present or absent.
-
-### 3.2 Offline Records Lost or Not Deployed to the Sheet
-- **Issue**: A Moderator logs attendance on the parade ground (offline mode), but later the Master Sheet shows everyone as Absent.
-- **Diagnosis**: The offline queue (`IndexedDB`) was destroyed or never authorized to sync.
-- **Prevention Steps**: 
-    1. When working offline, the system queues data locally.
-    2. **Do not close the browser tab**. 
-    3. Walk back to an area with connectivity while keeping the tab open. 
-    4. Wait for the app to detect internet and automatically sync. 
-    5. Wait for the green "Offline records synced successfully" toast to appear. (If you close the app before this, the data is permanently lost).
-
-![Attendance Tracking](https://raw.githubusercontent.com/CaptainCheetah978/RGU-NCC-Web-Application/main/public/screenshots/attendance.png)
+### 2.3 Database & Storage Initialization
+1. Open your Supabase Project Dashboard and navigate to the **SQL Editor**.
+2. Run the SQL scripts found in `supabase/migrations/` consecutively. This will build your `profiles`, `classes`, `attendance`, `notes`, and `certificates` tables, along with all strict relational constraints.
+3. Navigate to **Storage** in Supabase.
+4. Create two separate buckets: `files` (Private) and `avatars` (Public). 
 
 ---
 
-## 4. Developer Setup & Deployment Errors
+## 3. Database Schema & Security Principles
 
-### 4.1 "Unauthorized" Error when Deleting a Cadet or Class
-- **Issue**: A user clicks the trash icon, but a red "Unauthorized" or generic "Failed to delete" toast appears.
-- **Diagnosis**: The user's role is insufficient, or the Server Action bypass failed.
-- **Solution**:
-    1. Verify in `supabase/profiles` that your account has the string `ANO` or `SUO` exactly.
-    2. Verify that your `.env.local` contains the `SUPABASE_SERVICE_ROLE_KEY`. If this is missing, the `supabaseAdmin` client cannot instantiate, and Row-Level Security will physically block the delete command.
+### 3.1 Row Level Security (RLS)
+The PostgreSQL database is locked down via RLS. By default, no table can be read or written to.
+- We attach specific policies to tables based on the user's `role` (ANO, SUO, UO, Cadet). 
+- For instance, Cadets have a policy allowing them to `SELECT` and `UPDATE` records in the `profiles` table *only* where the `auth.uid() = id`.
 
-### 4.2 Application Build Fails on Vercel
-- **Issue**: The GitHub Action or Vercel pipeline crashes during the `Build Command`.
-- **Diagnosis**: TypeScript or ESLint identified a fatal flaw. Vercel will not deploy broken code.
-- **Solution**: Open your local terminal and run `npm run lint`. Fix any "unused variables" or React Hook dependency warnings. Then run `npm run build` locally. The terminal output will point you to the exact line of code causing the crash.
+### 3.2 The Server Action Bypass (Important)
+Because RLS is so incredibly strict, performing cascading deletes across relational tables (e.g., deleting a User, their Attendance records, and their Notes simultaneously) natively from the browser is extremely fragile and prone to locking errors.
 
-### 4.3 App Logo looks Distorted on Mobile Homescreen (PWA)
-- **Issue**: When "Adding to Homescreen", the NCC logo is stretched or squished.
-- **Solution**: The PWA specification strictly requires perfectly square icons (e.g., 192x192). The raw NCC logo is rectangular. We use the `sharp` node module to pad the icon with white space procedurally. 
-    1. Ensure `sharp` is installed in your `package.json` dependencies.
-    2. Rebuild the application using `npm run build`.
-
-### 4.4 Dashboard Numbers Don't Update Immediately
-- **Issue**: Someone marks attendance on another phone, but your dashboard doesn't reflect it unless you refresh the page.
-- **Diagnosis**: Supabase Realtime Channels are disconnected.
-- **Solution**: 
-    1. Log into your Supabase Dashboard. 
-    2. Navigate to **Database** -> **Replication**. 
-    3. Under the `supabase_realtime` publication, ensure that the tables (`attendance`, `classes`, `profiles`, `notes`) have "Insert, Update, Delete" toggled strictly **ON**. Without this, the server will never broadcast change payloads to connected clients.
-
-![Dashboard Overview](https://raw.githubusercontent.com/CaptainCheetah978/RGU-NCC-Web-Application/main/public/screenshots/dashboard.png)
+**Our Solution**: 
+1. The client calls a server action in `src/app/actions/delete-actions.ts`.
+2. The server action uses a helper `getCallerSession()` to cryptographically verify who the user is and what their role is.
+3. If the role is authorized (e.g., ANO), the action instantiates a `supabaseAdmin` client using the `SUPABASE_SERVICE_ROLE_KEY`.
+4. This Admin client entirely bypasses RLS, executing the cascading deletes instantaneously and cleanly at the root database level.
 
 ---
 
-## 5. Contacting Core Support
+## 4. Advanced Mechanics: DOM Virtualization
 
-If you have exhausted all diagnostic steps listed above:
-1. Isolate the explicit error message from the browser's Developer Console (F12 > Console tab).
-2. Document the steps to reproduce the exact failure.
-3. Open a detailed Issue Ticket on the project's GitHub Repository.
+**The Problem**: Rendering 2,000+ cadet UI cards simultaneously in the Registry or Attendance lists will immediately crash mobile browser tabs due to DOM bloat.
+
+**The Solution**: We implemented `@tanstack/react-virtual`.
+1. Found in `src/app/dashboard/cadets/page.tsx` and `src/app/dashboard/attendance/page.tsx`.
+2. Instead of mapping over the entire array of cadets, the virtualizer calculates the exact height of the viewport and only renders the ~15 cadet elements currently visible on screen.
+3. As the user scrolls, it re-uses those exact same 15 DOM nodes, swapping the underlying data out. This guarantees a locked 60 FPS scrolling experience regardless of database size.
+
+![Cadet Registry Virtualization](https://raw.githubusercontent.com/CaptainCheetah978/RGU-NCC-Web-Application/main/public/screenshots/registry.png)
+
+---
+
+## 5. Advanced Mechanics: Offline Attendance Sync
+
+**The Problem**: The parade ground rarely has a stable 4G connection. If connectivity drops during roll call, the application must not break.
+
+**The Solution**: An asynchronous IndexedDB queueing engine.
+1. Implemented in `src/lib/offline-sync.ts`.
+2. A custom hook `useNetworkStatus()` constantly listens to browser `navigator.onLine` events.
+3. If the user marks a cadet "Present" while offline, the payload is intercepted and written to local storage using `idb-keyval` (Queue). The UI optimistically updates to show the cadet marked so the officer doesn't lose their place.
+4. Upon reconnecting to the internet, `attendance/page.tsx` detects the network surge. It locks the UI momentarily, iterates through the entire `idb-keyval` queue, fires the mutations to Supabase in order, clears the local queue, and prompts a green success toast.
+
+![Offline Attendance Tracker](https://raw.githubusercontent.com/CaptainCheetah978/RGU-NCC-Web-Application/main/public/screenshots/attendance.png)
+
+---
+
+## 6. Digital ID Generator & HTML-to-Image Pipeline
+
+**The Problem**: Natively printing a web element via `window.print()` strips out CSS box shadows, gradients, and custom radii to save printer ink. This ruins the aesthetics of the ID card. Mobile browsers also arbitrarily shrink dimensions.
+
+**The Solution**: We built a custom snapshot engine.
+1. When the user clicks "Download" or "Print", the app uses `html-to-image` (`toPng`).
+2. Before capturing, the actual ID card element is wrapped in a pristine, white-padded `div`. This forces the canvas to capture the bleeding drop-shadow (`shadow-2xl`) completely, rather than clipping it at the component borders.
+3. On mobile devices, the visual representation of the card is shrunk using CSS `transform: scale` so it fits the screen natively, but the underlying DOM object retains its massive, high-resolution 500x800px structure. When downloaded, it yields a perfect, print-ready asset.
+
+![Digital ID Card Rendering](https://raw.githubusercontent.com/CaptainCheetah978/RGU-NCC-Web-Application/main/public/screenshots/id-card.png)
+
+---
+
+## 7. Deployment & CI/CD pipeline
+
+The application is deployed on **Vercel** to utilize Next.js Edge Caching and automated Service Worker generation.
+
+### GitHub Actions (Continuous Integration)
+We strictly enforce code stability. Located in `.github/workflows/ci.yml`, our automated bot runs two checks on every push to the `main` branch before Vercel is allowed to deploy:
+1. **Lint Check**: Runs `npx eslint src`. Any unused variables, un-escaped entities, or broken React hooks will immediately fail the workflow.
+2. **Build Check**: Runs `npm run build` to ensure the entire TypeScript application compiles perfectly.
+
+If either of these fail, the broken code will not go live. Always test your local builds before pushing.
