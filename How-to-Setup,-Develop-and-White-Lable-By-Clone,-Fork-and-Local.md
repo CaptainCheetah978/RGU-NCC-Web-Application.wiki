@@ -1,6 +1,6 @@
 # Local Development, Forking, & Cloning Guide 
 
-## **Jai Hind!**
+**Jai Hind!**
 
 Welcome! Whether you are a student making your first contribution, an ANO from another unit looking to adopt this system, or a senior developer debugging a complex issue, this guide covers everything you need to get your own local version of the NCC Cadet Management System up and running.
 
