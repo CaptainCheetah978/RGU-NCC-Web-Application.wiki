@@ -1,7 +1,7 @@
 # Troubleshooting & FAQ
+## **Jai Hind!**
 
-This document serves as the ultimate diagnostic manual for both end-users (Cadets/Officers) experiencing UI issues, and developers debugging backend or deployment anomalies.
-
+### This document serves as the diagnostic manual for both end-users (Cadets/Officers) experiencing UI issues, debugging backend or deployment anomalies. I hope you can find the answers and if not, [Report Issue to author here](https://github.com/CaptainCheetah978/RGU-NCC-Web-Application/security/advisories/new).
 ---
 
 ## 1. Authentication & Access Errors
@@ -113,5 +113,5 @@ This document serves as the ultimate diagnostic manual for both end-users (Cadet
 
 If you have exhausted all diagnostic steps listed above:
 1. Isolate the explicit error message from the browser's Developer Console (F12 > Console tab).
-2. Document the steps to reproduce the exact failure.
-3. Open a detailed Issue Ticket on the project's GitHub Repository.
+2. Document the steps to reproduce the exact failure as given in [Template](https://github.com/CaptainCheetah978/RGU-NCC-Web-Application/issues) in the [repository's issues tab](https://github.com/CaptainCheetah978/RGU-NCC-Web-Application/issues) according to the type of bug.
+3. [Report Issue to Author](https://github.com/CaptainCheetah978/RGU-NCC-Web-Application/security/advisories/new) directly.
