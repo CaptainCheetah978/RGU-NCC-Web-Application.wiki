@@ -1,4 +1,5 @@
 # Troubleshooting & FAQ
+
 **Jai Hind!**
 
 This document serves as the diagnostic manual for both end-users (Cadets/Officers) experiencing UI issues, debugging backend or deployment anomalies. I hope you can find the answers and if not, [Report Issue to author here](https://github.com/CaptainCheetah978/RGU-NCC-Web-Application/security/advisories/new).
