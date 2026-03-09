@@ -1,5 +1,7 @@
 # Troubleshooting & FAQ
 
+**Jai Hind!**
+
 This document serves as the ultimate diagnostic manual for both end-users (Cadets/Officers) experiencing UI issues, and developers debugging backend or deployment anomalies.
 
 ---
