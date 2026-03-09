@@ -1,6 +1,6 @@
 # Local Development, Forking, & Cloning Guide 
 
-Jai Hind!
+**Jai Hind!** 
 
 This guide covers everything you need to get your own local version of the NCC Cadet Management System up and running.
 
