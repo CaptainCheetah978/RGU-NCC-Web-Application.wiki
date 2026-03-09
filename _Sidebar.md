@@ -1,5 +1,5 @@
 ### Getting Started
-* [NCC Web App Wiki Home](Home)
+* [This repo's Wiki Home](Home)
 * [User Guide](User-Guide.md)
 
 ### Technical Manuals
