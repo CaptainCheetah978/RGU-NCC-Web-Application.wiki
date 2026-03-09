@@ -1,5 +1,7 @@
 # NCC RGU Cadet Management System: Comprehensive User Guide
 
+**Jai Hind!**
+
 Welcome to the official, step-by-step operational manual for the NCC RGU Cadet Management System. This guide provides exhaustive instructions on every module and mechanism within the application, ensuring that users of all ranks know exactly how to leverage the system.
 
 ---
