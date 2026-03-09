@@ -1,5 +1,7 @@
 # Production Deployment & Hosting Guide 
 
+**Jai Hind!**
+
 This guide provides step-by-step instructions on how to successfully deploy your unit's Cadet Management System to the live internet. 
 
 We will use two modern, high-performance platforms:
