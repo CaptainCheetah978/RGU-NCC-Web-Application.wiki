@@ -1,6 +1,6 @@
 # Production Deployment & Hosting Guide 
 
-**Jai Hind!**
+## **Jai Hind!**
 
 This guide provides step-by-step instructions on how to successfully deploy your unit's Cadet Management System to the live internet. 
 
@@ -60,6 +60,8 @@ Vercel is the creator of Next.js and provides the easiest, fastest way to host y
 3. Vercel will list your personal GitHub repositories. Find your forked `RGU-NCC-Web-Application` repository and click **Import**.
 4. Leave the Framework Preset as **Next.js** and the Root Directory as `./`.
 
+
+
 ### 2. Configure Environment Variables
 This is the most critical step. If you skip this, your deployed app will crash immediately because it won't know where the database is.
 1. Expand the **Environment Variables** tab.
@@ -89,18 +91,8 @@ Vercel gives you a free `.vercel.app` domain. If your unit has its own custom do
 3. Vercel will provide you with DNS records (like CNAME or A records).
 4. Go to your domain provider (e.g., GoDaddy, Namecheap) and add those records to your DNS settings. Vercel will automatically generate a free SSL certificate for you.
 
+---
 
+### Need Help?
 
-
-
-
-
-
-
-
-
-
-
-
-
-
+If you encounter any issues during the deployment process, please check the [Troubleshooting and FAQ](Troubleshooting-and-FAQ.md) first. If you still need assistance, you can [Report Issue to Author](https://github.com/CaptainCheetah978/RGU-NCC-Web-Application/security/advisories/new) directly.
