@@ -1,4 +1,4 @@
-# Local Development, Forking, & Cloning Guide 💻
+# Local Development, Forking, & Cloning Guide 
 
 Jai Hind!
 
@@ -6,7 +6,7 @@ This guide covers everything you need to get your own local version of the NCC C
 
 ---
 
-## 🎨 A Note on Branding & White-Labeling
+## A Note on Branding & White-Labeling
 
 When you fork or clone this repository, you will notice that it comes fully styled with the **RGU (Rajiv Gandhi University) NCC** branding and logos. 
 
@@ -21,7 +21,7 @@ To customize the application for your own college or battalion, you don't need t
 
 ---
 
-## 🛠️ Prerequisites
+## Prerequisites
 
 Before you start, ensure you have the following installed on your machine:
 1. **[Git](https://git-scm.com/downloads)**: For version control.
@@ -32,7 +32,7 @@ Before you start, ensure you have the following installed on your machine:
 
 ---
 
-## 🚀 Step 1: Forking the Repository (For Contributors)
+## Step 1: Forking the Repository (For Contributors)
 
 If you plan to contribute code back to the main project (e.g., fixing a bug or adding a feature), you should **Fork** the repository instead of just cloning it directly. A fork is your own personal copy of the project hosted on your GitHub account.
 
@@ -40,11 +40,11 @@ If you plan to contribute code back to the main project (e.g., fixing a bug or a
 2. In the top-right corner of the page, click the **Fork** button.
 3. Select your GitHub account as the destination.
 
-> 📖 **Official GitHub Documentation:** To learn more about how forks work, read the exact GitHub guide on **[Forking a Repo](https://docs.github.com/en/get-started/quickstart/fork-a-repo)**.
+> **Official GitHub Documentation:** To learn more about how forks work, read the exact GitHub guide on **[Forking a Repo](https://docs.github.com/en/get-started/quickstart/fork-a-repo)**.
 
 ---
 
-## 📥 Step 2: Cloning the Repository
+## Step 2: Cloning the Repository
 
 Once you have your fork (or if you just want to run the app on your machine without contributing back), you need to clone it to your local machine.
 
@@ -63,11 +63,11 @@ Once you have your fork (or if you just want to run the app on your machine with
    cd RGU-NCC-Web-Application
    ```
 
-> 📖 **Official GitHub Documentation:** Check out the exact GitHub guide on **[Cloning a Repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository)**.
+>  **Official GitHub Documentation:** Check out the exact GitHub guide on **[Cloning a Repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository)**.
 
 ---
 
-## 📦 Step 3: Installing Dependencies
+##  Step 3: Installing Dependencies
 
 The project relies on various libraries (like Next.js, React, Tailwind CSS, etc.). We need to download them locally.
 
@@ -80,7 +80,7 @@ The project relies on various libraries (like Next.js, React, Tailwind CSS, etc.
 
 ---
 
-## 🗄️ Step 4: Setting Up Your Local Database (Supabase)
+##  Step 4: Setting Up Your Local Database (Supabase)
 
 The RGU application uses Supabase for its PostgreSQL database, Authentication, and Storage. Because the original RGU database is strictly private and protected, **you must set up your own Supabase instance** to develop locally.
 
@@ -90,7 +90,7 @@ The RGU application uses Supabase for its PostgreSQL database, Authentication, a
 
 ---
 
-## 🔑 Step 5: Configuring Environment Variables
+##  Step 5: Configuring Environment Variables
 
 Your local app needs to know how to securely connect to your new Supabase database.
 
@@ -104,11 +104,11 @@ Your local app needs to know how to securely connect to your new Supabase databa
    ```
    *(Replace the placeholder values with the actual keys from your Supabase API settings).*
 
-> ⚠️ **SECURITY WARNING:** Never commit your `.env.local` file to GitHub! It contains your database passwords. We have already listed it in our `.gitignore` to protect your secrets, but always double-check.
+>  **SECURITY WARNING:** Never commit your `.env.local` file to GitHub! It contains your database passwords. We have already listed it in our `.gitignore` to protect your secrets, but always double-check.
 
 ---
 
-## ⚡ Step 6: Running the Development Server
+##  Step 6: Running the Development Server
 
 You're now ready to launch the app locally!
 
@@ -122,7 +122,7 @@ You're now ready to launch the app locally!
 
 ---
 
-## 🌱 Step 7: Making Changes & Branching
+##  Step 7: Making Changes & Branching
 
 If you are developing a new feature or fixing a bug, **never work directly on the `main` branch.**
 
@@ -141,7 +141,7 @@ If you are developing a new feature or fixing a bug, **never work directly on th
 
 ---
 
-## 🔄 Step 8: Syncing & Creating a Pull Request (PR)
+##  Step 8: Syncing & Creating a Pull Request (PR)
 
 If you want your feature included in the official RGU application, you need to submit a Pull Request.
 
@@ -154,11 +154,11 @@ If you want your feature included in the official RGU application, you need to s
 4. Give your PR a clear title and description explaining what you added or fixed.
 5. Click **Create pull request**.
 
-> 📖 **Official GitHub Documentation:** Review the exact GitHub guide on **[Creating a Pull Request from a Fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork)**.
+> **Official GitHub Documentation:** Review the exact GitHub guide on **[Creating a Pull Request from a Fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork)**.
 
 ---
 
-### 🎉 Need Help?
+###  Need Help?
 
 If you run into issues with your local environment, database setup, or dependency errors, please check the **[Troubleshooting & FAQ](Troubleshooting-and-FAQ.md)** page first. 
 
