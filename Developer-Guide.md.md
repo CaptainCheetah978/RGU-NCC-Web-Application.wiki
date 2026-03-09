@@ -1,4 +1,4 @@
-# NCC RGU Cadet Management System: Exhaustive Developer Guide
+Developer Guide for NCC Web Application
 
 **Jai Hind!**
 
