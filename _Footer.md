@@ -1,7 +1,4 @@
 <br>
-
----
-
 <div align="center">
   <p>
     <b>NCC Web Application</b>
