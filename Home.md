@@ -2,7 +2,7 @@
 
 **Jai Hind!**
 
-Welcome to the digital command center. Whether you are an ANO overseeing unit operations, a SUO managing the administrative workflow, or a developer maintaining the codebase, this Wiki is your comprehensive guide to mastering the Cadet Management System.
+This Wiki is your comprehensive guide to mastering the Cadet Management System.
 
 This system was built to modernize battalion administration-transitioning manual administrative tasks into a secure, high-performance, and offline-capable digital platform. Let's get started.
 
