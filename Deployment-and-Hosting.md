@@ -12,7 +12,7 @@ Both of these platforms offer generous **Free Tiers** that are more than suffici
 
 ---
 
-## ️ Phase 1: Configuring Supabase (Your Backend)
+## Phase 1: Configuring Supabase (Your Backend)
 
 Your production application needs a secure, live database to store cadet records and handle logins.
 
@@ -50,7 +50,7 @@ You need to connect your frontend to this specific database.
 
 ---
 
-##  Phase 2: Deploying to Vercel (Your Frontend)
+## Phase 2: Deploying to Vercel (Your Frontend)
 
 Vercel is the creator of Next.js and provides the easiest, fastest way to host your application.
 
@@ -78,7 +78,7 @@ This is the most critical step. If you skip this, your deployed app will crash i
 
 ---
 
-##  Phase 3: Continuous Integration (Auto-Deploy)
+## Phase 3: Continuous Integration (Auto-Deploy)
 
 Because your Vercel project is now directly linked to your GitHub repository, **every time you push new code to your `main` branch on GitHub, Vercel will automatically trigger a new deployment.** 
 
