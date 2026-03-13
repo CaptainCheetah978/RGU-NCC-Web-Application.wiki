@@ -1,9 +1,6 @@
 <br>
 <div align="center">
   <p>
-    <b>NCC Web Application</b>
-  </p>
-  <p>
     Built with ❤️ by <a href="https://github.com/CaptainCheetah978">CaptainCheetah978</a> <br>
     Open-source & White-label Ready.
   </p>
