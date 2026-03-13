@@ -2,9 +2,9 @@
 
 **Jai Hind!**
 
-This Wiki is your comprehensive guide to mastering the Cadet Management System.
+This Wiki is your comprehensive guide to the Cadet Management System.
 
-This system was built to modernize battalion administration-transitioning manual administrative tasks into a secure, high-performance, and offline-capable digital platform. Let's get started.
+This system was built to modernize battalion administration-transitioning manual administrative tasks into a secure and offline-capable digital platform. Let's get started.
 
 ## What's inside?
 
@@ -13,6 +13,21 @@ We have structured the documentation into three core manuals:
 1. **[User Guide](User-Guide.md)**: The complete field manual for all ranks. From first-time logins and offline attendance marking, to thoughtfully archiving graduating cadets to the Alumni vault. If you need to know how a feature works, start here.
 2. **[Developer Guide](Developer-Guide.md)**: The engineering blueprint. Read this to understand our offline synchronization queue, our database architecture, and how we achieve perfectly smooth scrolling with thousands of active cadets.
 3. **[Troubleshooting and FAQ](Troubleshooting-and-FAQ.md)**: The diagnostic center. Before opening an issue, check here. If you encounter quirks with mobile ID card printing, or if you need to manually resolve a synchronization conflict, we've documented the solutions.
+
+---
+
+## Interactive Feature Gallery
+
+Explore the core specialized modules that power the NCC RGU platform:
+
+| Feature | Description | Target User |
+| :--- | :--- | :--- |
+| **PWA Launcher** | Install the system as a mobile app for full-screen, reliable access. | All Ranks |
+| **Offline Sync** | Mark attendance without 4G/5G; data queues locally and auto-syncs. | SUO / UO |
+| **DOM Virtualization** | Scroll through 2,000+ cadet records without browser lag or crashes. | Admin |
+| **Snapshot Engine** | Generate high-resolution, print-ready Digital ID cards on any device. | Cadet |
+| **Private Notes** | Secure, auditable messaging with read receipts and ANO escalation. | All Ranks |
+| **Alumni Archive** | Cleanly transition graduated cadets out of active rolls without losing data. | ANO / SUO |
 
 ---
 
