@@ -25,7 +25,7 @@ Explore the core specialized modules that power the NCC RGU platform:
 | **PWA Launcher** | Install the system as a mobile app for full-screen, reliable access. | All Ranks |
 | **Offline Sync** | Mark attendance without 4G/5G; data queues locally and auto-syncs. | SUO / UO |
 | **DOM Virtualization** | Scroll through 2,000+ cadet records without browser lag or crashes. | Admin |
-| **Snapshot Engine** | Generate high-resolution, print-ready Digital ID cards on any device. | Cadet |
+| **Dynamic ID Security** | Generate Digital ID cards with anti-replay JWT QR codes and visual live-ness layers. | Cadet |
 | **Private Notes** | Secure, auditable messaging with read receipts and ANO escalation. | All Ranks |
 | **Alumni Archive** | Cleanly transition graduated cadets out of active rolls without losing data. | ANO / SUO |
 
@@ -60,8 +60,8 @@ A quick visual tour of the platform's core capabilities.
 <br>
 ![Cadet Profile](https://raw.githubusercontent.com/CaptainCheetah978/RGU-NCC-Web-Application/main/public/screenshots/profile.png)
 
-### Digital Identity (QR Verification)
-*(Scan it. Verify it. Download it. Print a physical copy.)*  
+### Digital Identity (Dynamic QR Verification)
+*(Scan the rotating JWT. Verify it cryptographically. Print a physical fallback copy.)*  
 <br>
 ![Digital ID Card](https://raw.githubusercontent.com/CaptainCheetah978/RGU-NCC-Web-Application/main/public/screenshots/id-card.png)
 
